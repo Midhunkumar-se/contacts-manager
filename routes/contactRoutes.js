@@ -1,24 +1,21 @@
 const express = require("express");
 const router = express.Router();
+const {
+  getContact,
+  createContact,
+  getContacts,
+  updateContact,
+  deleteContact,
+} = require("../controllers/contactController");
 
-router.route("/").get((req, res) => {
-  res.status(200).json({ msg: "Get all contacts" });
-});
+router.route("/").get(getContacts);
 
-router.route("/").post((req, res) => {
-  res.status(200).json({ msg: "Create Contact" });
-});
+router.route("/").post(createContact);
 
-router.route("/:id").put((req, res) => {
-  res.status(200).json({ msg: `Get contact for ${req.params.id}` });
-});
+router.route("/:id").get(getContact);
 
-router.route("/:id").put((req, res) => {
-  res.status(200).json({ msg: `Update contact for ${req.params.id}` });
-});
+router.route("/:id").put(updateContact);
 
-router.route("/:id").delete((req, res) => {
-  res.status(200).json({ msg: `Delete contact for ${req.params.id}` });
-});
+router.route("/:id").delete(deleteContact);
 
 module.exports = router;
